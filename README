@@ -1,0 +1,57 @@
+# Secret Scan (Python CLI)
+
+A lightweight Python-based CLI tool that scans a file or directory for common patterns that indicate **hardcoded secrets**, such as:
+
+- API keys
+- Passwords
+- Tokens
+- Private keys
+
+It uses **regex detection rules** inspired by common token formats listed in the `regextokens` GitHub resource.
+
+## Features
+
+- Scan **one file** or an **entire directory**
+- Optional **recursive** scanning
+- Outputs findings with:
+  - filename
+  - line number
+  - rule name
+  - matched string (redacted by default)
+- Supports output formats:
+  - text (default)
+  - CSV
+  - JSON
+- Includes logging and a clean CLI interface using `argparse`
+
+## Detection Logic (Regex Rules)
+
+This tool uses regex rules to detect token formats and secret-like patterns.
+
+Included patterns (5+ based on regextokens-style formats):
+
+1. **GitHub PAT classic**: `ghp_...`
+2. **GitHub OAuth token**: `gho_...`
+3. **GitHub fine-grained PAT**: `github_pat_...`
+4. **Slack tokens**: `xox[baprs]-...`
+5. **Google API key**: `AIza...`
+6. **AWS Access Key ID**: `AKIA...` or `ASIA...`
+7. **OpenAI key (basic)**: `sk-...`
+
+Additional checks:
+- **Private key PEM blocks**: `-----BEGIN ... PRIVATE KEY-----`
+- **Hardcoded password assignments**: patterns like `password="..."` or `passwd='...'`
+
+> Note: Regex-based scanning can produce false positives. For production-grade secret scanning, you typically combine regex rules with entropy checks, allowlists, and context validation.
+
+## Installation
+
+Requires Python 3.9+.
+
+No external dependencies.
+
+## Usage
+
+### Scan a single file
+```bash
+python3 secret_scan.py path/to/file.py
